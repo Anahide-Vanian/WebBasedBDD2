@@ -1,0 +1,96 @@
+grammar org.xtext.example.mydsl.MyDsl with org.eclipse.xtext.common.Terminals
+ 
+generate myDsl "http://www.xtext.org/example/mydsl/MyDsl"
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+ 
+ 
+ 
+Model:
+    ('model' name=ID)
+    (
+    //(modelRefs+=ModelRef)| // Allows importing other models
+    (entities+=EntityDef)|
+    (scenarios+=Scenario)
+    
+    )*;
+    
+/*
+ * ModelRef:
+    'using' modelRef=[Model]; // Cross-reference models by name
+ 
+ */
+ 
+ 
+EntityDef:
+    'entity' name=ID '{'
+        ('actions:' (actions+=ActionDef) (',' actions+=ActionDef)*)?
+        ('states:' (states+=StateDef) (',' states+=StateDef)*)?
+        ('properties:' (properties+=PropertyDef) (',' properties+=PropertyDef)*)?
+    '}';
+    
+ 
+ActionDef: name=ID;
+PropertyDef: name=ID;
+StateDef: name=ID;
+ 
+CompEnum:
+    EQUALTO = 'equal' 'to' | GREATERTHAN = 'greater' 'than' | LESSTHAN = 'less' 'than';
+ 
+ 
+Scenario:
+    'Scenario:' title=STRING
+    	//Given
+    	'Given' stateSteps+= StateStep
+    	('And' stateSteps+= StateStep)*
+    	//When
+		'When' actionSteps+= ActionStep
+    	('And' actionSteps+= ActionStep)*
+    	//Then
+		'Then' stateSteps+= StateStep
+    	('And' stateSteps+= StateStep)*
+		;
+    	
+  //STATE STEP  	
+StateStep:
+	 EntityStateStep | PropertyStateStep
+	
+;
+ 
+ 
+EntityStateStep:
+	 'the' entity_stateStep = [EntityDef] name=STRING 'is' state = [StateDef]
+;
+ 
+PropertyStateStep:
+    'the' 'property' property=[PropertyDef] 'of' 'the' entity_PropStateStep=[EntityDef] name=STRING 'is' (comp=CompEnum)? value=STRING
+ 
+;
+ 
+// ACTION STEP
+// CASE: When the Robot "Bob" moves ...
+ActionStep:
+    prefix=ActionStepPrefix (complement=(ComplementActionStep1 | ComplementActionStep2))?
+;
+ 
+// PREFIX
+ActionStepPrefix:
+    'the' entity_ActStep=[EntityDef] name=STRING action=[ActionDef]
+;
+ 
+// CASE: ... the object "Object" (to the Table "Table")? + ( with "HIGH" speed)?
+ComplementActionStep1:
+    'the' entity1=[EntityDef] name1=STRING ('to' 'the' entity2=[EntityDef] name2=STRING)? ('with' value=STRING property1=[PropertyDef])?
+;
+ 
+// CASE: ... to position "POS1" + ( with "HIGH" speed)?
+ComplementActionStep2:
+    'to' property=[PropertyDef] value=STRING ('with' value2=STRING property2=[PropertyDef])?
+;
+ 
+ 
+ 
+//CASE1 : When the Robot "Bob" moves the object "Object" (to the Table "Table")?
+//CASE2 : When the Robot "Bob" moves to position "POS1"
+ 
+//CASE3: : When the Robot "Bob" moves the object "Object" (to the Table "Table")? + ( with "HIGH" speed)?
+//CASE4: : When the Robot "Bob" moves to position "POS1" + ( with "HIGH" speed)?

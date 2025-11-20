@@ -1,0 +1,112 @@
+body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font: 16px Helvetica, sans-serif;
+        }
+
+        a {
+            color: #22a;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            display: block;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: 20px;
+        }
+
+        .header {
+            display: block;
+            position: absolute;
+            background-color: #e8e8e8;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            padding: 10px;
+        }
+
+        .content {
+            display: block;
+            position: absolute;
+            top: 90px;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        #xtext-editor {
+            display: block;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 49%;
+            padding: 4px;
+            border: 1px solid #aaa;
+        }
+
+        #blockly-editor {
+            display: block;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            right: 0;
+            padding: 4px;
+            border: 1px solid #aaa;
+            height: 100%;
+        }
+
+        /* AST Display Styling */
+        #ast-display {
+            display: block;
+            position: fixed;
+            top: 90px; /* Align with the top of the content area, below the header */
+            right: 20px; /* Align with the container's margin */
+            background: #ffffff;
+            padding: 10px;
+            border: 1px solid #aaa; /* Match the editor borders */
+            max-height: 200px; /* Smaller height to fit within the content area */
+            width: 300px; /* Reduced width to avoid overlap with editors */
+            overflow-y: auto;
+            z-index: 1000; /* Ensure it's above the editors */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        #ast-display h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        #ast-display pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        #copy-ast-btn {
+            padding: 5px 10px;
+            cursor: pointer;
+            background-color: #22a; /* Match your link color */
+            color: white;
+            border: none;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        #copy-ast-btn:hover {
+            background-color: #1a8; /* Slightly darker shade for hover */
+        }
